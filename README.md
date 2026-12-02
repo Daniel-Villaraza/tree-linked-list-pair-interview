@@ -14,9 +14,6 @@ Each of you should separately fork and clone this repository. You should each ha
 DO NOT YET LOOK AT ANY OF THE FILES in `src`
 
 ## Step 3 
-Take 10 minutes to separately each look at the solutions for the questions you are going to present.
-Spend more time looking at the second solution, because it's a problem you haven't seen before.
-
 If you are going to present Red, look at `RedSolution1.java` and `RedSolution2.java`
 If you are going to present Blue, look at `BlueSolution1.java` and `BlueSolution2.java`
 
