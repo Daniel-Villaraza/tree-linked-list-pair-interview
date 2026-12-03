@@ -61,14 +61,14 @@ public class RedQ2 {
     }
 
     private static int countNodes(TreeNode root, int count) {
-        if (root == null) return 0;
+        if (root == null) return count;
         count++;
         return countNodes(root.left, count) + countNodes(root.right, count) + 1;
     }
 
     private static int getSum(TreeNode root, int sum) {
-        if (root == null) return 0;
+        if (root == null) return sum;
         sum += root.data;
-        return getSum(root.left, sum) + getSum(root.right, sum);
+        return getSum(root.left, sum) + getSum(root.right, sum) + sum;
     }
 }
