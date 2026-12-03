@@ -34,10 +34,13 @@ public class BlueQ2 {
     public static String biggerRange(ListNode head, TreeNode root) {
         String str = "";
 
-        getListRange(head);
-        getTreeRange(root);
+        if (getListRange(head) > getTreeRange(root)) {
+            return "list";
+        } else if (getListRange(head) < getTreeRange(root)) {
+            return "tree";
+        }
 
-        return null;
+        return "tie";
     }
 
     private static int getListRange(ListNode head) {
@@ -72,11 +75,36 @@ public class BlueQ2 {
     }
 
     private static int getLargestNum(TreeNode root, int largestNum) {
-        return 0;
+        if (root == null) return largestNum;
+
+        int leftNum = getLargestNum(root.left, largestNum);
+        int rightNum = getLargestNum(root.right, largestNum);
+
+        if (largestNum < root.data) {
+            largestNum = root.data;
+        }
+
+        if (leftNum > rightNum) {
+            return leftNum;
+        } else if (leftNum < rightNum) {
+            return rightNum;
+        } else return leftNum;
     }
 
     private static int getSmallestNum(TreeNode root, int smallestNum) {
-        return 0;
-    }
+        if (root == null) return smallestNum;
 
+        int leftNum = getSmallestNum(root.left, smallestNum);
+        int rightNum = getSmallestNum(root.right, smallestNum);
+
+        if (smallestNum > root.data) {
+            smallestNum = root.data;
+        }
+
+        if (leftNum > rightNum) {
+            return leftNum;
+        } else if (leftNum < rightNum) {
+            return rightNum;
+        } else return leftNum;
+    }
 }
