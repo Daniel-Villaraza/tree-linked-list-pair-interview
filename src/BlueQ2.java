@@ -40,7 +40,7 @@ public class BlueQ2 {
             return "tree";
         }
 
-        return "tie";
+        return "tie; not expected";
     }
 
     private static int getListRange(ListNode head) {
@@ -84,11 +84,19 @@ public class BlueQ2 {
             largestNum = root.data;
         }
 
-        if (leftNum > rightNum) {
-            return leftNum;
-        } else if (leftNum < rightNum) {
-            return rightNum;
-        } else return leftNum;
+        if (root.left != null) {
+            if (largestNum < leftNum) {
+                largestNum = leftNum;
+            }
+        }
+
+        if (root.right != null) {
+            if (largestNum < rightNum) {
+                largestNum = rightNum;
+            }
+        }
+
+        return largestNum;
     }
 
     private static int getSmallestNum(TreeNode root, int smallestNum) {
@@ -101,10 +109,18 @@ public class BlueQ2 {
             smallestNum = root.data;
         }
 
-        if (leftNum > rightNum) {
-            return leftNum;
-        } else if (leftNum < rightNum) {
-            return rightNum;
-        } else return leftNum;
+        if (root.left != null) {
+            if (smallestNum > leftNum) {
+                smallestNum = leftNum;
+            }
+        }
+
+        if (root.right != null) {
+            if (smallestNum > rightNum) {
+                smallestNum = rightNum;
+            }
+        }
+
+        return smallestNum;
     }
 }
